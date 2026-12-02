@@ -15,6 +15,19 @@ An AI-powered **Retrieval-Augmented Generation (RAG)** web application that tran
 - **LLM & Embeddings:** Google Gemini API (`gemini-3.5-flash-lite`, `gemini-embedding-001`)
 - **Vector Database:** FAISS (`faiss-cpu`)
 - **Document Processing:** PyPDF, NumPy
+- ## System Architecture Diagram
+
+```mermaid
+flowchart LR
+    A[Patient Medical PDF] --> B[PyPDF Extraction & 700-Char Chunking]
+    B --> C[gemini-embedding-001 Vector Embeddings]
+    C --> D[(FAISS Vector Database)]
+    E[User Question / Summary Request] --> F[Semantic Similarity Search]
+    D --> F
+    F --> G[Top-3 Relevant Chunks]
+    G --> H[gemini-3.5-flash-lite LLM]
+    H --> I[Grounded Explanation + Source Citations]
+```
 
 ## ⚠️ Medical Disclaimer
 This tool uses AI (Retrieval-Augmented Generation) for educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment.

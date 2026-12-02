@@ -334,7 +334,7 @@ with st.sidebar:
 # Main UI: Header & Medical Disclaimer
 # ---------------------------------------------------------------------------
 st.image(
-    "banner.jpeg",
+    "hospital_banner.jpeg",
     use_container_width=True,
 )
 

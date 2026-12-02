@@ -334,7 +334,7 @@ with st.sidebar:
 # Main UI: Header & Medical Disclaimer
 # ---------------------------------------------------------------------------
 st.image(
-    "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=1200&q=80",
     use_container_width=True,
 )
 

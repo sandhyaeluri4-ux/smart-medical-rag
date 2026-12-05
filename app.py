@@ -142,7 +142,7 @@ def generate_patient_explanation(client: genai.Client, question: str, retrieved_
         config=types.GenerateContentConfig(system_instruction=system_instruction, temperature=0.3),
     )
     return response.text or "Could not generate response."
-   def text_to_speech(text: str, language: str) -> bytes:
+    def text_to_speech(text: str, language: str) -> bytes:
     lang_code = "te" if "Telugu" in language else ("hi" if "Hindi" in language else "en")
     clean_text = text.replace("*", "").replace("#", "").replace("|", " ")[:600]
     tts = gTTS(text=clean_text, lang=lang_code)
@@ -150,7 +150,7 @@ def generate_patient_explanation(client: genai.Client, question: str, retrieved_
     tts.write_to_fp(fp)
     fp.seek(0)
     return fp.read()
-for key, default in [("doc_signature", None), ("doc_name", ""), ("page_count", 0), ("chunks", []), ("faiss_index", None), ("qa_history", []), ("use_sample", False)]:
+   for key, default in [("doc_signature", None), ("doc_name", ""), ("page_count", 0), ("chunks", []), ("faiss_index", None), ("qa_history", []), ("use_sample", False)]:
     if key not in st.session_state:
         st.session_state[key] = default
 

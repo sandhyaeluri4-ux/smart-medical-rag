@@ -50,7 +50,7 @@ HOSPITAL_CSS = """
 st.markdown(HOSPITAL_CSS, unsafe_allow_html=True)
 
 EMBEDDING_MODEL = "gemini-embedding-001"
-GENERATION_MODEL = "gemini-2.5-flash"
+GENERATION_MODEL = "gemini-3.5-flash-lite"
 CHUNK_SIZE = 700
 CHUNK_OVERLAP = 100
 TOP_K = 4

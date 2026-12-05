@@ -286,9 +286,9 @@ if st.session_state.faiss_index is not None and api_key:
             if spoken_q:
                 run_rag_query(f"🎤 {spoken_q}", spoken_q, spoken_q)
     if st.session_state.qa_history:
-    st.markdown("### 3. Patient-Friendly Explanation")
-    for entry_idx, entry in enumerate(st.session_state.qa_history):
-        with st.container(border=True):
+           st.markdown("### 3. Patient-Friendly Explanation")
+           for entry_idx, entry in enumerate(st.session_state.qa_history):
+            with st.container(border=True):
             st.markdown(f"#### {entry['title']}")
             st.markdown(entry["answer"])
             audio_out = text_to_speech(entry["answer"], selected_lang)

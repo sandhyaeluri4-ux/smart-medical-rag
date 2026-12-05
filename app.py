@@ -9,7 +9,7 @@ import numpy as np
 import streamlit as st
 from google import genai
 from google.genai import types
-from pypdf import PdfReader
+from gtts import gtts
 
 st.set_page_config(
     page_title="Smart Hospital | Medical Report Explainer",
@@ -142,7 +142,14 @@ def generate_patient_explanation(client: genai.Client, question: str, retrieved_
         config=types.GenerateContentConfig(system_instruction=system_instruction, temperature=0.3),
     )
     return response.text or "Could not generate response."
-
+   def text_to_speech(text: str, language: str) -> bytes:
+    lang_code = "te" if "Telugu" in language else ("hi" if "Hindi" in language else "en")
+    clean_text = text.replace("*", "").replace("#", "").replace("|", " ")[:600]
+    tts = gTTS(text=clean_text, lang=lang_code)
+    fp = io.BytesIO()
+    tts.write_to_fp(fp)
+    fp.seek(0)
+    return fp.read()
 for key, default in [("doc_signature", None), ("doc_name", ""), ("page_count", 0), ("chunks", []), ("faiss_index", None), ("qa_history", []), ("use_sample", False)]:
     if key not in st.session_state:
         st.session_state[key] = default
@@ -267,13 +274,25 @@ if st.session_state.faiss_index is not None and api_key:
         run_rag_query("🩺 Questions for Your Doctor", "Abnormal values, diagnoses, follow-up recommendations", "Generate 5 helpful questions the patient should ask their doctor.")
     if ask_submitted and custom_question.strip():
         run_rag_query(f"💬 {custom_question.strip()}", custom_question.strip(), custom_question.strip())
-
-if st.session_state.qa_history:
+     voice_data = st.audio_input("🎤 Or Record Your Question by Voice")
+    if voice_data and st.button("🗣️ Ask Voice Question"):
+        with st.spinner("Listening to your voice..."):
+            c = genai.Client(api_key=api_key)
+            v_res = c.models.generate_content(
+                model=GENERATION_MODEL,
+                contents=["Transcribe this medical question clearly in text only:", types.Part.from_bytes(data=voice_data.getvalue(), mime_type="audio/wav")]
+            )
+            spoken_q = (v_res.text or "").strip()
+            if spoken_q:
+                run_rag_query(f"🎤 {spoken_q}", spoken_q, spoken_q)
+    if st.session_state.qa_history:
     st.markdown("### 3. Patient-Friendly Explanation")
     for entry_idx, entry in enumerate(st.session_state.qa_history):
         with st.container(border=True):
             st.markdown(f"#### {entry['title']}")
             st.markdown(entry["answer"])
+            audio_out = text_to_speech(entry["answer"], selected_lang)
+            st.audio(audio_out, format="audio/mp3")
             st.download_button("📥 Download Explanation (.txt)", data=f"{entry['title']}\n\n{entry['answer']}", file_name=f"medical_summary_{entry_idx + 1}.txt", mime="text/plain", key=f"dl_{entry_idx}")
             with st.expander(f"🔍 View Retrieved RAG Source Chunks (Top {len(entry['sources'])})", expanded=(entry_idx == 0)):
                 for rank, (chunk_idx, score, chunk_text) in enumerate(entry["sources"], start=1):

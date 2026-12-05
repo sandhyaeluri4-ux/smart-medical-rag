@@ -289,12 +289,12 @@ if st.session_state.faiss_index is not None and api_key:
            st.markdown("### 3. Patient-Friendly Explanation")
            for entry_idx, entry in enumerate(st.session_state.qa_history):
             with st.container(border=True):
-            st.markdown(f"#### {entry['title']}")
-            st.markdown(entry["answer"])
-            audio_out = text_to_speech(entry["answer"], selected_lang)
-            st.audio(audio_out, format="audio/mp3")
-            st.download_button("📥 Download Explanation (.txt)", data=f"{entry['title']}\n\n{entry['answer']}", file_name=f"medical_summary_{entry_idx + 1}.txt", mime="text/plain", key=f"dl_{entry_idx}")
-            with st.expander(f"🔍 View Retrieved RAG Source Chunks (Top {len(entry['sources'])})", expanded=(entry_idx == 0)):
-                for rank, (chunk_idx, score, chunk_text) in enumerate(entry["sources"], start=1):
-                    st.markdown(f"**Source {rank}** — Chunk `#{chunk_idx + 1}` | Cosine Similarity: `{score:.4f}`")
-                    st.markdown(f'<div class="chunk-box">{html.escape(chunk_text)}</div>', unsafe_allow_html=True)
+                st.markdown(f"#### {entry['title']}")
+                st.markdown(entry["answer"])
+                audio_out = text_to_speech(entry["answer"], selected_lang)
+                st.audio(audio_out, format="audio/mp3")
+                st.download_button("📥 Download Explanation (.txt)", data=f"{entry['title']}\n\n{entry['answer']}", file_name=f"medical_summary_{entry_idx + 1}.txt", mime="text/plain", key=f"dl_{entry_idx}")
+                with st.expander(f"🔍 View Retrieved RAG Source Chunks (Top {len(entry['sources'])})", expanded=(entry_idx == 0)):
+                    for rank, (chunk_idx, score, chunk_text) in enumerate(entry["sources"], start=1):
+                        st.markdown(f"**Source {rank}** — Chunk `#{chunk_idx + 1}` | Cosine Similarity: `{score:.4f}`")
+                        st.markdown(f'<div class="chunk-box">{html.escape(chunk_text)}</div>', unsafe_allow_html=True)

@@ -274,7 +274,7 @@ if st.session_state.faiss_index is not None and api_key:
         run_rag_query("🩺 Questions for Your Doctor", "Abnormal values, diagnoses, follow-up recommendations", "Generate 5 helpful questions the patient should ask their doctor.")
     if ask_submitted and custom_question.strip():
         run_rag_query(f"💬 {custom_question.strip()}", custom_question.strip(), custom_question.strip())
-     voice_data = st.audio_input("🎤 Or Record Your Question by Voice")
+      voice_data = st.audio_input("🎤 Or Record Your Question by Voice")
     if voice_data and st.button("🗣️ Ask Voice Question"):
         with st.spinner("Listening to your voice..."):
             c = genai.Client(api_key=api_key)
